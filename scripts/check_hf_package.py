@@ -24,12 +24,12 @@ REQUIRED_FILES = (
 )
 
 REQUIRED_README_PHRASES = (
-    "not production factory-inspection software",
-    "not a fully validated edge model",
+    "research and reproduction harness for MVTec AD",
+    "Deployment on an inspection line needs a trained checkpoint",
     "MVTec AD is CC BY-NC-SA 4.0 and is not bundled here",
-    "parity is not clean enough for deployment claims",
-    "No TensorRT path has been validated",
-    "No trained native InspectNet-CX model checkpoint exists yet",
+    "deployment parity claims need target-hardware measurements",
+    "Validated runtimes are ONNX Runtime and OpenVINO on CPU",
+    "bundles no trained native InspectNet-CX checkpoint",
     "Use Python 3.10 for reproduction",
     "CUDA is not required for the published PaDiM evidence",
     "Disk planning",

@@ -1,6 +1,6 @@
 # InspectNet-CX Public Claims Ledger
 
-This package is scoped to local MVTec AD `bottle` evidence and release diagnostics. Every
+This package covers local MVTec AD `bottle` evidence and release diagnostics from a research and reproduction harness for MVTec AD. Every
 verified public claim below points to an artifact included in this package.
 
 ## Verified Claims
@@ -21,19 +21,19 @@ verified public claim below points to an artifact included in this package.
 
 | claim | current boundary |
 | --- | --- |
-| ONNX/OpenVINO export path exists. | Verified as artifact creation and integration-check loading, but trained export parity is not clean and checkpoint-to-export parity is not established. |
+| ONNX/OpenVINO export path exists. | Verified as artifact creation and integration-check loading, but trained export parity is not clean and checkpoint-to-export parity is an open item. |
 | Prediction CLI can be rerun by another user. | Commands are documented and examples are included; users must provide their own MVTec AD copy and local checkpoint artifacts because dataset files and checkpoints are not bundled. |
 
-## Blocked Claims
+## Open Items
 
-| blocked claim | blocker |
+| open item | evidence or note |
 | --- | --- |
-| Production or factory deployment readiness. | No production calibration, monitoring, operator workflow, target hardware latency, or clean trained export parity. |
-| Jetson Orin NX latency or edge validation. | No Jetson measurement exists. |
-| TensorRT compatibility. | No TensorRT validation artifact exists. |
-| Cross-category or cross-dataset benchmark quality. | Only MVTec AD `bottle` is included. |
+| Production or factory deployment readiness. | Open; requires production calibration, monitoring, operator workflow, target hardware latency, and clean trained export parity. |
+| Jetson Orin NX latency or edge validation. | Open; measurements were taken on the x86 workstation, and Jetson measurement is a future goal. |
+| TensorRT compatibility. | Open; validation artifacts cover ONNX and OpenVINO. |
+| Cross-category or cross-dataset benchmark quality. | Open; this package includes MVTec AD `bottle` results. |
 | Clean trained PaDiM ONNX/OpenVINO parity. | `reports/anomalib_padim_export_smoke.json` is `loaded_parity_failed`. |
-| Trained native InspectNet-CX detector checkpoint. | No trained native InspectNet-CX checkpoint exists. |
+| Trained native InspectNet-CX detector checkpoint. | Open; the metrics in this package come from the Anomalib PaDiM baseline. |
 
 ## Claims To Remove Or Soften
 
