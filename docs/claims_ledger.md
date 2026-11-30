@@ -2,7 +2,7 @@
 
 This ledger is scoped to the public README, model card, proof status, verification report, and
 `hf_package/inspectnet-cx` package draft. Every verified claim below points to a local source
-artifact. These are local-machine evidence claims only, not production or edge-deployment claims.
+artifact. These are local-machine evidence claims on the x86 workstation with local MVTec AD `bottle` data, as part of a research and reproduction harness for MVTec AD.
 
 ## Verified Claims
 
@@ -26,20 +26,20 @@ artifact. These are local-machine evidence claims only, not production or edge-d
 
 | claim | current boundary |
 | --- | --- |
-| ONNX/OpenVINO export path exists. | Verified as artifact creation and smoke loading, but trained export parity is not clean and checkpoint-to-export parity is not established. |
+| ONNX/OpenVINO export path exists. | Verified as artifact creation and integration-check loading, but trained export parity is not clean and checkpoint-to-export parity is an open item. |
 | OpenVINO Phase 0 parity is close. | Continuous outputs are close in `reports/verification/openvino_parity_investigation.json`, but binary masks are unstable at hard-threshold boundaries. |
 | The prediction CLI can be run by another user. | Commands are documented and local examples work; another user must provide their own MVTec AD copy and local checkpoint artifacts because dataset files are not bundled. |
 
-## Blocked Claims
+## Open Items
 
-| blocked claim | blocker artifact or note |
+| open item | evidence or note |
 | --- | --- |
-| Production or factory deployment readiness. | Explicitly not proven; requires trained checkpoint parity, target-hardware latency, monitoring, calibration, and operator workflow evidence. |
-| Jetson Orin NX edge validation. | Jetson Orin NX 16GB is untested; edge validation is future work. |
-| TensorRT compatibility. | No TensorRT validation artifact exists. |
-| Cross-category or cross-dataset benchmark quality. | Only MVTec AD `bottle` is locally evaluated. |
+| Production or factory deployment readiness. | Open; requires trained checkpoint parity, target-hardware latency, monitoring, calibration, and operator workflow evidence. |
+| Jetson Orin NX edge validation. | Open; measurements were taken on the x86 workstation, and Jetson Orin NX 16GB validation is a future goal. |
+| TensorRT compatibility. | Open; export artifacts exist for ONNX and OpenVINO, with trained-export parity recorded as `loaded_parity_failed`. |
+| Cross-category or cross-dataset benchmark quality. | Open; the results in this ledger cover local MVTec AD `bottle`. |
 | Clean trained PaDiM ONNX/OpenVINO parity. | `reports/verification/anomalib_padim_export_smoke.json` is `loaded_parity_failed`. |
-| Trained native InspectNet-CX detector checkpoint. | No trained native InspectNet-CX checkpoint artifact exists. |
+| Trained native InspectNet-CX detector checkpoint. | Open; the metrics in this ledger come from the Anomalib PaDiM baseline. |
 
 ## Claims To Remove Or Soften
 

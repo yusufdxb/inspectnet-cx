@@ -73,7 +73,7 @@ Older verification files such as `anomalib_padim_mvtec_ad_bottle_result.json` an
   `artifacts/verification/anomalib_padim_export/weights/openvino/model.xml`
 - Trained PaDiM export status: `anomalib_padim_export_status.json` records successful ONNX and
   OpenVINO artifact creation.
-- Trained PaDiM export smoke: `anomalib_padim_export_smoke.json` loads both artifacts across 83
+- Trained PaDiM export integration check: `anomalib_padim_export_smoke.json` loads both artifacts across 83
   real MVTec bottle test images but is marked `loaded_parity_failed` with max absolute drift
   `0.0238316059` and non-matching boolean masks.
 

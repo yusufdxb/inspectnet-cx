@@ -50,15 +50,15 @@ Headline rigor read:
 - **Capsule AUROC CI is even wider at 0.193** (0.7786 to 0.9713). With only
   23 normal test images, a single sample swing moves AUROC by enough to
   cross the 0.80 line. Capsule's lower bound 0.779 is below 0.80, so a
-  CI-aware reading of capsule says PaDiM is **not** demonstrably above 0.80
+  CI-aware reading of capsule says PaDiM is not demonstrably above 0.80
   AUROC on this split.
 - **Bottle and leather** have CIs whose lower bound is above 0.97, so the
   high point estimates are robust to resampling noise.
 
-## Categories Not Yet Verified (Sprint 3 SKIPPED)
+## Categories Without Local Data (Sprint 3 skipped)
 
 The Sprint 3 plan called for adding pill, screw, tile, and wood. These four
-categories are **not** present under `~/datasets/mvtec_ad/` (only bottle,
+categories are not present under `~/datasets/mvtec_ad/` (only bottle,
 cable, capsule, leather are downloaded). The anomalib bundled download URL
 `https://www.mydrive.ch/shares/38536/.../mvtec_anomaly_detection.tar.xz`
 returned HTTP 404 on 2026-05-17. No alternative anomalib-aware download
@@ -79,7 +79,7 @@ MVTec AD until a mirror is obtained.
 - Thresholds are **not portable across categories**. Cable at threshold 0.5000
   carries 31% FPR; the same threshold on leather or bottle carries near-zero FPR.
 
-## Honest Bounds
+## Limitations
 
 - Scores are from `engine.predict` in the rescaled post-processor space.
   Raw PaDiM patch-distance scores produce a different distribution.

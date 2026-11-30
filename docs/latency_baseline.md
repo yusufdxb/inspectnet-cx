@@ -35,7 +35,7 @@ runs). Sorted timings for median and p95 calculation. Warmup: 10 runs. Measureme
 ## Future Hardware (Unmeasured)
 
 Jetson Orin NX 16GB is the planned edge deployment target. No latency measurement has been
-taken on Jetson hardware yet. When a Jetson session is available, run:
+taken on Jetson hardware yet. When a Jetson is available, run:
 
 ```bash
 inspectnet-latency --device auto --image-size 512 --target-hardware jetson-orin-nx-16gb \

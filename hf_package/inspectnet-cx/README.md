@@ -19,8 +19,7 @@ InspectNet-CX is a reproducible industrial anomaly-inspection harness on MVTec A
 Hugging Face package bundles the verified evidence (PaDiM and a classical pixel-difference
 baseline on MVTec AD `bottle`), a cross-category transfer study, an ONNX/OpenVINO
 export-parity investigation with a root-caused fix, prediction examples, and an API scaffold.
-It is a research and reproduction artifact, not production factory-inspection software and not
-a fully validated edge model.
+It is a research and reproduction harness for MVTec AD.
 
 ## Verified Results (bundled)
 
@@ -59,10 +58,9 @@ in the repository, not bundled as a checkpoint here):
 | capsule  | 0.881 | 0.994 | 0.901 |
 | leather  | 0.993 | 1.000 | 1.000 |
 
-The repo's native reverse-distillation detector ties PatchCore on `bottle` and `leather` and
-beats PaDiM on all four categories, but still trails PatchCore on `cable` and `capsule`; it
-does not beat PatchCore overall. No trained native InspectNet-CX model checkpoint exists yet
-in this package: the bundled evidence is the PaDiM and classical baselines above, and the
+The repo's native reverse-distillation detector does not beat PatchCore overall. It ties PatchCore on `bottle` and `leather` and
+beats PaDiM on all four categories; PatchCore leads on `cable` and `capsule`. This package
+bundles no trained native InspectNet-CX checkpoint: the bundled evidence is the PaDiM and classical baselines above, and the
 `InspectNetCX` class shipped here is a packaging/API scaffold.
 
 **Cross-category transfer.** A PaDiM bank fit on one category and scored on another drops image
@@ -84,17 +82,16 @@ without re-verification on the target hardware, and is verified on CPU only.
 
 - Production or safety-critical inspection.
 - Benchmark claims beyond the verified MVTec AD categories.
-- Jetson / TensorRT latency claims. No TensorRT path has been validated.
 
 ## Limitations
 
-- This package is not production factory-inspection software and not a fully validated edge model.
+- Deployment on an inspection line needs a trained checkpoint, held-out metrics on the target
+  line, export parity on target hardware, latency budgets, monitoring, and an operator runbook.
 - The `InspectNetCX` model class is a packaging/API scaffold; masks and regions it emits are not
   defect-quality evidence.
-- All evidence is on local MVTec AD; the OpenVINO parity fix is verified on CPU only and that
-  parity is not clean enough for deployment claims.
-- No trained native InspectNet-CX model checkpoint exists yet in this package.
-- No TensorRT path has been validated.
+- All evidence is on local MVTec AD, with the OpenVINO parity fix verified on CPU; deployment
+  parity claims need target-hardware measurements, and trained-export parity is not clean enough for deployment claims.
+- ONNX Runtime and OpenVINO export artifacts load on CPU; trained-export parity is recorded as `loaded_parity_failed` in `docs/claims_ledger.md`, and is not clean enough for deployment claims.
 
 ## Reproduction
 

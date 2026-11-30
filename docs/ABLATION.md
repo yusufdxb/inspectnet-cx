@@ -128,7 +128,7 @@ Full SHA256 strings are recorded in each `train_config.json` sidecar next to
 the corresponding checkpoint, and the eval-harness JSONs record the
 checkpoint SHA via `checkpoint_hash`.
 
-## 6. What this does NOT show
+## 6. Limitations
 
 - Single seed per (category, coreset) cell. No variance bars. The +0.0024
   bottle gain and the +0.0007 bottle AUPRO gain are within plausible
