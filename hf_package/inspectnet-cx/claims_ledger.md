@@ -21,7 +21,7 @@ verified public claim below points to an artifact included in this package.
 
 | claim | current boundary |
 | --- | --- |
-| ONNX/OpenVINO export path exists. | Verified as artifact creation and smoke loading, but trained export parity is not clean and checkpoint-to-export parity is not established. |
+| ONNX/OpenVINO export path exists. | Verified as artifact creation and integration-check loading, but trained export parity is not clean and checkpoint-to-export parity is not established. |
 | Prediction CLI can be rerun by another user. | Commands are documented and examples are included; users must provide their own MVTec AD copy and local checkpoint artifacts because dataset files and checkpoints are not bundled. |
 
 ## Blocked Claims

@@ -59,7 +59,7 @@ generator command is reproducible from a fresh venv.
   0.9524. At 5% it is 1.0. The bottle category is small enough that
   FPR <= 0.05 and FPR <= 0.10 collapse to the same point.
 
-## Honest Bounds
+## Limitations
 
 - Twenty normal test images is a small denominator. A single false positive
   moves the empirical FPR by 0.05. Bottle-category thresholds should not be

@@ -26,7 +26,7 @@ artifact. These are local-machine evidence claims only, not production or edge-d
 
 | claim | current boundary |
 | --- | --- |
-| ONNX/OpenVINO export path exists. | Verified as artifact creation and smoke loading, but trained export parity is not clean and checkpoint-to-export parity is not established. |
+| ONNX/OpenVINO export path exists. | Verified as artifact creation and integration-check loading, but trained export parity is not clean and checkpoint-to-export parity is not established. |
 | OpenVINO Phase 0 parity is close. | Continuous outputs are close in `reports/verification/openvino_parity_investigation.json`, but binary masks are unstable at hard-threshold boundaries. |
 | The prediction CLI can be run by another user. | Commands are documented and local examples work; another user must provide their own MVTec AD copy and local checkpoint artifacts because dataset files are not bundled. |
 

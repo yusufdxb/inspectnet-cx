@@ -21,7 +21,7 @@ itself is a memory bank of Gaussian statistics, not a learned network.
 | PaDiM (R18) | ~2.8e6 *  | n/a (CPU eval, anomalib)    |      0.8720 | [0.8156, 0.9264]   | [0.7133, 0.9072]   | [0.8177, 0.9082]   |
 | ReconAE     |   855,619 |                       0.188 |      0.6966 | [0.6019, 0.7811]   | [0.5079, 0.8087]   | [0.7603, 0.8108]   |
 
-## Headline Verdict (HONEST NEGATIVE RESULT)
+## Headline Verdict (negative result)
 
 **The ReconAE native baseline is clearly below PaDiM on both bottle and cable.**
 
@@ -30,18 +30,18 @@ itself is a memory bank of Gaussian statistics, not a learned network.
   competitive with PaDiM on bottle.
 - **Native bottle CI lower bound 0.730 is below 0.85**, so per the
   Sprint 3 acceptance criterion this is a documented negative result.
-  The reconstruction baseline is **not** production-ready on bottle.
+  The reconstruction baseline is not production-ready on bottle.
 - **Cable.** Native CI [0.602, 0.781] is fully below PaDiM CI
   [0.816, 0.926]; again no overlap. Native is not competitive on cable
   either.
 
-This is the honest Sprint 3 finding: a small reconstruction autoencoder
+This is the Sprint 3 finding: a small reconstruction autoencoder
 trained from scratch on ~200 normal images cannot match PaDiM's
 ImageNet-pretrained feature embeddings as a category-specific anomaly
 detector at this scale. Scaling the native model (deeper encoder,
 pretrained feature reconstruction, perceptual loss, larger images) is
 the obvious next step before any native deployment claim. The scaffold
-did **not** become production.
+did not become production.
 
 ## Reproducibility
 
