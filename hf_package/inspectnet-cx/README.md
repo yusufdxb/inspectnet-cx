@@ -58,7 +58,7 @@ in the repository, not bundled as a checkpoint here):
 | capsule  | 0.881 | 0.994 | 0.901 |
 | leather  | 0.993 | 1.000 | 1.000 |
 
-The repo's native reverse-distillation detector ties PatchCore on `bottle` and `leather` and
+The repo's native reverse-distillation detector does not beat PatchCore overall. It ties PatchCore on `bottle` and `leather` and
 beats PaDiM on all four categories; PatchCore leads on `cable` and `capsule`. This package
 bundles no trained native InspectNet-CX checkpoint: the bundled evidence is the PaDiM and classical baselines above, and the
 `InspectNetCX` class shipped here is a packaging/API scaffold.
@@ -82,7 +82,6 @@ without re-verification on the target hardware, and is verified on CPU only.
 
 - Production or safety-critical inspection.
 - Benchmark claims beyond the verified MVTec AD categories.
-- Jetson / TensorRT latency claims. No TensorRT path has been validated.
 
 ## Limitations
 
@@ -91,8 +90,8 @@ without re-verification on the target hardware, and is verified on CPU only.
 - The `InspectNetCX` model class is a packaging/API scaffold; masks and regions it emits are not
   defect-quality evidence.
 - All evidence is on local MVTec AD, with the OpenVINO parity fix verified on CPU; deployment
-  parity claims need target-hardware measurements.
-- Validated runtimes are ONNX Runtime and OpenVINO on CPU.
+  parity claims need target-hardware measurements, and trained-export parity is not clean enough for deployment claims.
+- ONNX Runtime and OpenVINO export artifacts load on CPU; trained-export parity is recorded as `loaded_parity_failed` in `docs/claims_ledger.md`, and is not clean enough for deployment claims.
 
 ## Reproduction
 

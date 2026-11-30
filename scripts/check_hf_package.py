@@ -28,7 +28,7 @@ REQUIRED_README_PHRASES = (
     "Deployment on an inspection line needs a trained checkpoint",
     "MVTec AD is CC BY-NC-SA 4.0 and is not bundled here",
     "deployment parity claims need target-hardware measurements",
-    "Validated runtimes are ONNX Runtime and OpenVINO on CPU",
+    "ONNX Runtime and OpenVINO export artifacts load on CPU",
     "bundles no trained native InspectNet-CX checkpoint",
     "Use Python 3.10 for reproduction",
     "CUDA is not required for the published PaDiM evidence",

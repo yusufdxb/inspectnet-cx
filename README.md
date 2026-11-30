@@ -16,7 +16,7 @@ Choosing an anomaly detector for an inspection line leaves you with three questi
 | PaDiM cross-category transfer | Image AUROC drops 0.431 (95% bootstrap CI [0.403, 0.458]) off-diagonal, and all 12 off-diagonal cells fall to roughly chance. `reports/cross_padim_matrix.json` | local MVTec AD, four categories |
 | ONNX Runtime vs OpenVINO parity | Cause identified: OpenVINO's CPU plugin picks BF16. Forcing FP32 cuts `pred_score` max-abs error from 7.9e-4 to 3.0e-8. `docs/openvino_parity_resolution.md` | CPU (see [Scope](#scope)) |
 | Test suite | 80 tests passing, ruff clean, builds as a wheel. `pytest -q` | CPU, local checkout |
-| Trained checkpoint | Source and eval JSONs are shipped; the native detector is trained by running the reproduce commands (see [Scope](#scope)) | local MVTec AD |
+| Trained checkpoint | No checkpoint ships. The repo ships source and eval JSONs; the reproduce commands train the checkpoint (see [Scope](#scope)) | local MVTec AD |
 
 ## Headline Results
 
@@ -141,7 +141,7 @@ InspectNet-CX is a research and reproduction harness for MVTec AD.
   separate Hugging Face-style `InspectNetCX` class (`modeling_inspectnet_cx.py`) is a
   packaging/API scaffold.
 - The repo ships source plus eval evidence; reproducing the native detector means training it.
-- All evidence is on local MVTec AD, with the OpenVINO parity fix verified on CPU.
+- All evidence is on local MVTec AD, with the OpenVINO parity fix verified on CPU; trained-export parity is recorded as `loaded_parity_failed` in `docs/claims_ledger.md`.
 - Deployment on an inspection line needs a trained checkpoint, held-out metrics on the target
   line, export parity on target hardware, latency budgets, monitoring, and an operator runbook.
 

@@ -2,7 +2,7 @@
 
 This ledger is scoped to the public README, model card, proof status, verification report, and
 `hf_package/inspectnet-cx` package draft. Every verified claim below points to a local source
-artifact. The claims were validated on the local x86 workstation with local MVTec AD `bottle` data, as part of a research and reproduction harness for MVTec AD.
+artifact. These are local-machine evidence claims on the x86 workstation with local MVTec AD `bottle` data, as part of a research and reproduction harness for MVTec AD.
 
 ## Verified Claims
 
@@ -36,7 +36,7 @@ artifact. The claims were validated on the local x86 workstation with local MVTe
 | --- | --- |
 | Production or factory deployment readiness. | Open; requires trained checkpoint parity, target-hardware latency, monitoring, calibration, and operator workflow evidence. |
 | Jetson Orin NX edge validation. | Open; measurements were taken on the x86 workstation, and Jetson Orin NX 16GB validation is a future goal. |
-| TensorRT compatibility. | Open; validation artifacts cover ONNX and OpenVINO. |
+| TensorRT compatibility. | Open; export artifacts exist for ONNX and OpenVINO, with trained-export parity recorded as `loaded_parity_failed`. |
 | Cross-category or cross-dataset benchmark quality. | Open; the results in this ledger cover local MVTec AD `bottle`. |
 | Clean trained PaDiM ONNX/OpenVINO parity. | `reports/verification/anomalib_padim_export_smoke.json` is `loaded_parity_failed`. |
 | Trained native InspectNet-CX detector checkpoint. | Open; the metrics in this ledger come from the Anomalib PaDiM baseline. |

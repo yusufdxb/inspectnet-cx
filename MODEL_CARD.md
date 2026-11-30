@@ -33,7 +33,7 @@ Image-level AUROC, matched train/test, four MVTec AD categories:
 | capsule  | 0.881 | 0.994 | 0.901 |
 | leather  | 0.993 | 1.000 | 1.000 |
 
-The native reverse-distillation detector ties PatchCore on `bottle` and `leather` and beats PaDiM
+The native reverse-distillation detector does not beat PatchCore overall. It ties PatchCore on `bottle` and `leather` and beats PaDiM
 on all four categories; PatchCore leads on `cable` and `capsule`. PaDiM/PatchCore are strong references, not the author's results. The earlier
 student-teacher variant and a backbone/multi-scale ablation are in
 `docs/native_detector_ablations.md`.
@@ -56,13 +56,12 @@ from 7.9e-4 to 3.0e-8.
 
 - Production or safety-critical inspection.
 - Benchmark claims beyond the four verified MVTec AD categories.
-- Jetson / TensorRT latency claims.
 
 ## Limitations
 
 - The `InspectNetCX` model class is a placeholder CNN; masks and regions it emits are not
   defect-quality evidence.
-- All evidence is on local MVTec AD, with the OpenVINO parity fix verified on CPU.
+- All evidence is on local MVTec AD, with the OpenVINO parity fix verified on CPU; trained-export parity is recorded as `loaded_parity_failed` in `docs/claims_ledger.md`.
 - `support_images` are accepted by the processor; the model does not consume them.
 
 ## License
